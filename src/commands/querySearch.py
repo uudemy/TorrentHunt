@@ -10,7 +10,7 @@ def querySearch(message, userLanguage):
     
     else:
         message.text =  message.text[1:] if message.text[0] == '/' else message.text
-        message.text = message.text.split(botUsername)[0]
+        message.text = message.text.split(botUsername, 1)[0].strip()
         sent = bot.send_message(message.chat.id, language['searchingQuery'][userLanguage].format(message.text), reply_to_message_id=message.id)
     
     resultType = dbSql.getSetting(message.chat.id, 'defaultMode')
